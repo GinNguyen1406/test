@@ -270,6 +270,9 @@ a.chip,a.subchip{text-decoration:none;-webkit-touch-callout:default}
 
 .pch{padding:11px 12px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .pcn{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ppromo{margin:0 0 6px;padding:5px 8px;border-radius:10px;background:var(--ink);color:#fff;font-size:10px;font-weight:600;line-height:1.25;text-align:center;text-wrap:balance}
+.ppromo b{font-weight:800;color:#FF9DBF}
+@media(min-width:768px){.ppromo{font-size:11.5px;padding:6px 10px}}
 .pcs{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-deep);margin-top:5px;padding:2px 7px;background:#FFF1F4;border:1px solid #FFD9E2;border-radius:6px}
 .pbadge{position:absolute;top:8px;left:8px;z-index:2;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(0,0,0,.06);padding:4px 8px;border-radius:20px;pointer-events:none}
 .pbadge.new{color:var(--pink-deep)}
@@ -1249,6 +1252,16 @@ function displayName(p){
 function fmtPrice(p){
   return p.priceNum > 0 ? String(p.priceNum).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'k' : T('Liên hệ', 'Contact us');
 }
+// Promo strip above the product picture. Black Friday: free ear embroidery on Bunny Huge.
+// When the promo ends, delete the entry (or the whole list) and the strip disappears.
+const PROMOS = [
+  {test: p => p.collection === 'Bunny' && p.label === 'Huge', head: 'Black Friday', vi: 'Free Thêu tai', en: 'Free ear embroidery'}
+];
+function promoHtml(p){
+  const pr = PROMOS.find(x => x.test(p));
+  return pr ? `<div class="ppromo"><b>${pr.head}</b> - ${T(pr.vi, pr.en)}</div>` : '';
+}
+
 // Badge: explicit p.badge, else "Mới về" for the newest batch (noNew:1 on a product opts it out)
 const NEW_SINCE_ID = 309;
 function badgeHtml(p){
@@ -1270,6 +1283,7 @@ function buildCard(p, idx){
       <div class="pcw" onclick="event.stopPropagation()" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
     </div>
     <div class="pci" onclick="openLightbox(${p.id})">
+      ${promoHtml(p)}
       <div class="pshape">
         ${badgeHtml(p)}
         <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"/>
