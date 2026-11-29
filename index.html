@@ -152,6 +152,11 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .top-l{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
 .top-l a{transition:color .2s}
 .top-l a:hover{color:var(--pink-deep)}
+/* header Shop link as a button, so it reads as "go to the store" */
+.top-l a.top-shop{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px 0 18px;border-radius:999px;background:var(--pink-deep);color:var(--paper);font-size:14px;font-weight:600;letter-spacing:-.005em;transition:background-color .2s,transform .2s}
+.top-l a.top-shop:hover{background:var(--ink);color:var(--paper)}
+.top-l a.top-shop:active{transform:scale(.97)}
+.top-shop svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .top .logo{justify-self:center}
 .top-r{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;font-weight:500}
 .ig{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;transition:border-color .2s}
@@ -448,6 +453,8 @@ html:not(.js) .slide:not(:first-of-type){display:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .seal svg{animation:none}
+  .top-l a.top-shop{transition:none}
+  .top-l a.top-shop:active{transform:none}
   .js .rv{opacity:1;transform:none;transition:none}
   .slide,.slide img{transition:none}
   .xcard,.ct-img img,.pimg img{transition:none}
@@ -461,7 +468,7 @@ html:not(.js) .slide:not(:first-of-type){display:none}
 <header class="top">
   <div class="wrap">
     <div class="top-l">
-      <a href="/shop">Shop</a>
+      <a class="top-shop" href="/shop">Shop <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <a class="logo" href="/" aria-label="Bunniihaus — trang chủ" data-i18n-attr="aria-label:homeAria">Bunnii<em>haus</em></a>
     <div class="top-r">
