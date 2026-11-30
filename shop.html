@@ -273,17 +273,20 @@ a.chip,a.subchip{text-decoration:none;-webkit-touch-callout:default}
 .pch{padding:11px 12px 4px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .pcn{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pci{position:relative}
-/* Promo seal: a round sticker on the picture corner. The dotted ring turns; the words stay straight and big. */
-.pseal{position:absolute;z-index:3;top:-14px;right:0;width:88px;height:88px;border-radius:50%;background:var(--seal);box-shadow:0 10px 22px -10px var(--seal-shadow);pointer-events:none}
+/* Promo seal: a small round sticker on the picture corner. The dotted ring turns; the words stay straight. */
+.pseal{position:absolute;z-index:3;top:-12px;right:2px;width:76px;height:76px;border-radius:50%;background:var(--seal);box-shadow:0 8px 18px -8px var(--seal-shadow);pointer-events:none}
 .pseal svg{position:absolute;inset:0;width:100%;height:100%}
 .pring{fill:none;stroke:var(--seal-ink);stroke-opacity:.7;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:0 4.3315;transform-box:view-box;transform-origin:50px 50px;animation:psealSpin 40s linear infinite}
 .pseal text{fill:var(--seal-ink);font-family:var(--font-vn);text-anchor:middle}
-.pseal .ph{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.pseal .pt{font-size:10.6px;font-weight:700}
+.pseal .ptag{font-weight:700;fill-opacity:.9}
+.pseal .pmain{font-weight:800}
 @keyframes psealSpin{to{transform:rotate(360deg)}}
-@media(min-width:768px){.pseal{top:-14px;right:4px;width:104px;height:104px}}
-@media(min-width:1100px){.pseal{width:112px;height:112px}}
+@media(min-width:768px){.pseal{top:-14px;right:6px;width:84px;height:84px}}
+@media(min-width:1100px){.pseal{right:8px;width:92px;height:92px}}
 @media(prefers-reduced-motion:reduce){.pring{animation:none}}
+/* Springlowe Huge: the photo fills more of the frame than other bunnies, so it is scaled down to match */
+.pc[data-id="19"] .pshape img{transform:scale(.92)}
+.pc[data-id="19"]:hover .pshape img{transform:scale(1.35)}
 .pcs{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-deep);margin-top:5px;padding:2px 7px;background:#FFF1F4;border:1px solid #FFD9E2;border-radius:6px}
 .pbadge{position:absolute;top:8px;left:8px;z-index:2;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(0,0,0,.06);padding:4px 8px;border-radius:20px;pointer-events:none}
 .pbadge.new{color:var(--pink-deep)}
@@ -1264,20 +1267,26 @@ function displayName(p){
 function fmtPrice(p){
   return p.priceNum > 0 ? String(p.priceNum).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'k' : T('Liên hệ', 'Contact us');
 }
-// Promo seal: a round sticker on the picture corner. Words stay straight; only the dotted ring turns.
+// Promo seal: a small round sticker on the picture corner. Words stay straight; only the dotted ring turns.
 // Black Friday: free embroidery + 1 spa, only on Springlowe Luxe Bunny — Huge (id 19).
-// head = 2 big lines, vi / en = 2 small lines each. When the promo ends, delete the entry and the seal disappears.
+// tag = small line on top (the occasion); vi / en = the offer, one entry per line (the main text, bigger).
+// When the promo ends, delete the entry and the seal disappears.
 const PROMOS = [
-  {test: p => p.id === 19, head: ['Black', 'Friday'], vi: ['Free Thêu', '+ 1 lần Spa'], en: ['Free embroidery', '+ 1 spa']}
+  {test: p => p.id === 19, tag: 'Black Friday', vi: ['Free Thêu', '+ 1 lần Spa'], en: ['Free', 'embroidery', '+ 1 spa']}
 ];
 function promoHtml(p){
   const pr = PROMOS.find(x => x.test(p));
   if(!pr) return '';
-  const small = T(pr.vi, pr.en);
-  const label = pr.head.join(' ') + ' - ' + small.join(' ');
-  const big = pr.head.map((t, i) => `<text class="ph" x="50" y="${[31, 50][i]}">${t}</text>`).join('');
-  const sm = small.map((t, i) => `<text class="pt" x="50" y="${[66, 79][i]}">${t}</text>`).join('');
-  return `<div class="pseal" role="img" aria-label="${label}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="pring" cx="50" cy="50" r="45.5"/>${big}${sm}</svg></div>`;
+  const main = T(pr.vi, pr.en);
+  const label = pr.tag + ' - ' + main.join(' ');
+  // Stack the lines top to bottom (viewBox 100), then centre the whole block in the circle.
+  const rows = [{t: pr.tag, c: 'ptag', s: 11}, ...main.map(t => ({t, c: 'pmain', s: 14}))];
+  let y = 0;
+  rows.forEach((r, i) => { y += i === 0 ? r.s * .72 : r.s * 1.18 + (i === 1 ? 3 : 0); r.y = y; });
+  const last = rows[rows.length - 1];
+  const shift = 52 - ((rows[0].y - rows[0].s * .72) + (last.y + last.s * .2)) / 2;  // 52: a touch below centre, the top of a circle is narrow
+  const txt = rows.map(r => `<text class="${r.c}" x="50" y="${(r.y + shift).toFixed(1)}" font-size="${r.s}">${r.t}</text>`).join('');
+  return `<div class="pseal" role="img" aria-label="${label}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="pring" cx="50" cy="50" r="45.5"/>${txt}</svg></div>`;
 }
 
 // Badge: explicit p.badge, else "Mới về" for the newest batch (noNew:1 on a product opts it out)
