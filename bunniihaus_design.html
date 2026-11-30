@@ -274,13 +274,15 @@ a.chip,a.subchip{text-decoration:none;-webkit-touch-callout:default}
 .pcn{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pci{position:relative}
 /* Promo seal: a small round sticker on the picture corner. The dotted ring turns; the words stay straight. */
-.pseal{position:absolute;z-index:3;top:-12px;right:2px;width:76px;height:76px;border-radius:50%;background:var(--seal);box-shadow:0 8px 18px -8px var(--seal-shadow);pointer-events:none}
+.pseal{position:absolute;z-index:3;top:-30px;right:2px;width:76px;height:76px;border-radius:50%;background:var(--seal);box-shadow:0 8px 18px -8px var(--seal-shadow);pointer-events:none}
 .pseal svg{position:absolute;inset:0;width:100%;height:100%}
 .pring{fill:none;stroke:var(--seal-ink);stroke-opacity:.7;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:0 4.3315;transform-box:view-box;transform-origin:50px 50px;animation:psealSpin 40s linear infinite}
 .pseal text{fill:var(--seal-ink);font-family:var(--font-vn);text-anchor:middle}
 .pseal .ptag{font-weight:700;fill-opacity:.9}
 .pseal .pmain{font-weight:800}
 @keyframes psealSpin{to{transform:rotate(360deg)}}
+@media(max-width:379px){.pseal{right:0;width:70px;height:70px}}
+@media(max-width:364px){.pseal{width:66px;height:66px}}
 @media(min-width:768px){.pseal{top:-14px;right:6px;width:84px;height:84px}}
 @media(min-width:1100px){.pseal{right:8px;width:92px;height:92px}}
 @media(prefers-reduced-motion:reduce){.pring{animation:none}}
