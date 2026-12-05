@@ -758,8 +758,13 @@ function renderCollections(P){
   document.getElementById('allCount').textContent = P.length + T(' mẫu', ' designs');
   document.getElementById('statCount').textContent = Math.floor(P.length / 10) * 10 + '+';
 }
+// Just landed: pinned ids go first even when older; hidden ids are left out of this rail only (the shop still tags them New)
+const NEW_PINNED_IDS = [319];   // Gobfrey Whale Shark
+const NEW_HIDDEN_IDS = [314, 400];   // Betty Corgi (Medium, Large)
 function renderNew(P){
-  const list = P.filter(p => p.id >= NEW_SINCE_ID && p.priceNum > 0 && !p.badge && !p.noNew).sort((a,b) => b.id - a.id).slice(0, 14);
+  const fresh = P.filter(p => p.id >= NEW_SINCE_ID && p.priceNum > 0 && !p.badge && !p.noNew && !NEW_HIDDEN_IDS.includes(p.id) && !NEW_PINNED_IDS.includes(p.id)).sort((a,b) => b.id - a.id);
+  const pinned = NEW_PINNED_IDS.map(id => P.find(p => p.id === id && p.priceNum > 0)).filter(Boolean);
+  const list = pinned.concat(fresh).slice(0, 14);
   document.getElementById('newRail').innerHTML = list.map(p => card(p, T('Mới về', 'New'))).join('');
 }
 function renderExclusive(P){
