@@ -101,7 +101,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Palette: Cotton Candy — candy pink + baby blue, navy ink (chosen 06/11/2026) */
   --ivory:#FBFDFF; --sand:#E8F3FA; --blush:#FFEAF1; --rose:#FFD6E4;
   --ink:#1B2236; --soft:#46506A; --mute:#5C6783; --line:rgba(27,34,54,.10); --line-2:rgba(27,34,54,.16);
-  --pink:#FF5C93; --pink-deep:#D23369; --pink-text:#F04C86; --pink-ink:#C42A60; --sky:#5BAEE0;
+  --healing:#BFDCDC; --pink:#FF5C93; --pink-deep:#D23369; --pink-text:#F04C86; --pink-ink:#C42A60; --sky:#5BAEE0;
   --studio:#FFFFFF; --card:#FFFFFF; --paper:#FFFBFD;
   --tint-1:#FFEAF1; --tint-2:#E4F2FC; --tint-3:#F1ECFA;
   --top-bg:var(--ivory); --stage-bg:linear-gradient(160deg,#E1F1FC 0%,#FFE2EE 100%);
@@ -225,11 +225,11 @@ html:not(.js) .slide:not(:first-of-type){display:none}
 .ct-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:8px}
 .ct-name{font-family:var(--display);font-size:20px;font-weight:500;letter-spacing:-.025em}
 .ct-n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ct-all .ct-img{background:var(--pink-deep);color:var(--paper);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:20px;transition:background-color .3s}
+.ct-all .ct-img{background:var(--healing);color:var(--ink);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:20px;transition:background-color .3s}
 .ct-all .ct-img b{font-family:var(--display);font-weight:500;font-size:32px;letter-spacing:-.03em;line-height:1}
 .ct-all .ct-img span{font-size:13px}
-.ct-go{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--pink-deep);display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.ct-all:hover .ct-img{background:var(--ink)}
+.ct-go{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.ct-all:hover .ct-img{background:var(--ink);color:var(--paper)}
 .ct-all:hover .ct-go{transform:rotate(-45deg)}
 
 /* ── PRODUCT CARD ── */
