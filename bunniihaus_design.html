@@ -1287,7 +1287,8 @@ function fmtPrice(p){
 // tag = small line on top (the occasion); vi / en = the offer, one entry per line (the main text, bigger).
 // When the promo ends, delete the entry and the seal disappears.
 const PROMOS = [
-  {test: p => p.id === 19, tag: 'Black Friday', vi: ['Free Thêu', '+ 1 lần Spa'], en: ['Free', 'embroidery', '+ 1 spa']}
+  // Black Friday seal (Springlowe Luxe Bunny — Huge, id 19) removed at the owner's request.
+  // To bring one back: {test: p => p.id === 19, tag: 'Black Friday', vi: ['Free Thêu', '+ 1 lần Spa'], en: ['Free', 'embroidery', '+ 1 spa']}
 ];
 function promoHtml(p){
   const pr = PROMOS.find(x => x.test(p));
