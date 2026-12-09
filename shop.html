@@ -1283,11 +1283,11 @@ function fmtPrice(p){
   return p.priceNum > 0 ? String(p.priceNum).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'k' : T('Liên hệ', 'Contact us');
 }
 // Promo seal: a small round sticker on the picture corner. Words stay straight; only the dotted ring turns.
-// Promo seal on Springlowe Luxe Bunny — Huge (id 19): free ear embroidery.
+// Promo seal on Springlowe Luxe Bunny — Huge (id 19): free embroidery + 1 spa.
 // tag = optional small line on top (the occasion); vi / en = the offer, one entry per line (the main text, bigger).
 // When the promo ends, delete the entry and the seal disappears.
 const PROMOS = [
-  {test: p => p.id === 19, vi: ['Free', 'thêu tai'], en: ['Free', 'ear', 'embroidery']}
+  {test: p => p.id === 19, vi: ['Free thêu', '+ 1 lần Spa'], en: ['Free', 'embroidery', '+ 1 spa']}
 ];
 function promoHtml(p){
   const pr = PROMOS.find(x => x.test(p));
@@ -1296,7 +1296,7 @@ function promoHtml(p){
   const label = (pr.tag ? pr.tag + ' - ' : '') + main.join(' ');
   // Stack the lines top to bottom (viewBox 100), then centre the whole block in the circle.
   // Without a tag line the offer is the only text, so it is set a little bigger.
-  const rows = [...(pr.tag ? [{t: pr.tag, c: 'ptag', s: 11}] : []), ...main.map(t => ({t, c: 'pmain', s: pr.tag ? 14 : 16}))];
+  const rows = [...(pr.tag ? [{t: pr.tag, c: 'ptag', s: 11}] : []), ...main.map(t => ({t, c: 'pmain', s: pr.tag || main.some(t => t.length > 10) ? 14 : 16}))];
   let y = 0;
   rows.forEach((r, i) => { y += i === 0 ? r.s * .72 : r.s * 1.18 + (i === 1 && pr.tag ? 3 : 0); r.y = y; });
   const last = rows[rows.length - 1];
