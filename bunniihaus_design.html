@@ -1283,22 +1283,22 @@ function fmtPrice(p){
   return p.priceNum > 0 ? String(p.priceNum).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'k' : T('Liên hệ', 'Contact us');
 }
 // Promo seal: a small round sticker on the picture corner. Words stay straight; only the dotted ring turns.
-// Black Friday: free embroidery + 1 spa, only on Springlowe Luxe Bunny — Huge (id 19).
-// tag = small line on top (the occasion); vi / en = the offer, one entry per line (the main text, bigger).
+// Promo seal on Springlowe Luxe Bunny — Huge (id 19): free ear embroidery.
+// tag = optional small line on top (the occasion); vi / en = the offer, one entry per line (the main text, bigger).
 // When the promo ends, delete the entry and the seal disappears.
 const PROMOS = [
-  // Black Friday seal (Springlowe Luxe Bunny — Huge, id 19) removed at the owner's request.
-  // To bring one back: {test: p => p.id === 19, tag: 'Black Friday', vi: ['Free Thêu', '+ 1 lần Spa'], en: ['Free', 'embroidery', '+ 1 spa']}
+  {test: p => p.id === 19, vi: ['Free', 'thêu tai'], en: ['Free', 'ear', 'embroidery']}
 ];
 function promoHtml(p){
   const pr = PROMOS.find(x => x.test(p));
   if(!pr) return '';
   const main = T(pr.vi, pr.en);
-  const label = pr.tag + ' - ' + main.join(' ');
+  const label = (pr.tag ? pr.tag + ' - ' : '') + main.join(' ');
   // Stack the lines top to bottom (viewBox 100), then centre the whole block in the circle.
-  const rows = [{t: pr.tag, c: 'ptag', s: 11}, ...main.map(t => ({t, c: 'pmain', s: 14}))];
+  // Without a tag line the offer is the only text, so it is set a little bigger.
+  const rows = [...(pr.tag ? [{t: pr.tag, c: 'ptag', s: 11}] : []), ...main.map(t => ({t, c: 'pmain', s: pr.tag ? 14 : 16}))];
   let y = 0;
-  rows.forEach((r, i) => { y += i === 0 ? r.s * .72 : r.s * 1.18 + (i === 1 ? 3 : 0); r.y = y; });
+  rows.forEach((r, i) => { y += i === 0 ? r.s * .72 : r.s * 1.18 + (i === 1 && pr.tag ? 3 : 0); r.y = y; });
   const last = rows[rows.length - 1];
   const shift = 52 - ((rows[0].y - rows[0].s * .72) + (last.y + last.s * .2)) / 2;  // 52: a touch below centre, the top of a circle is narrow
   const txt = rows.map(r => `<text class="${r.c}" x="50" y="${(r.y + shift).toFixed(1)}" font-size="${r.s}">${r.t}</text>`).join('');
