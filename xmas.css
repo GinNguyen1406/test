@@ -1,0 +1,78 @@
+/* Bunniihaus · Noel & Năm mới hero · BẢN DEMO (chưa lên production)
+   3 phương án, bật bằng ?xmas=1 | 2 | 3 | off. Không đổi nội dung, i18n hay dữ liệu: chỉ thêm lớp trang trí vào hero.
+   Màu festive chỉ là điểm nhấn nhỏ trên nền Cotton Candy: đỏ kẹo #D8334F, thông #2F7D63, vàng sâm panh #E9A93A. */
+:root{--xm-red:#D8334F;--xm-pine:#2F7D63;--xm-gold:#E9A93A;--xm-snow:#FFFFFF}
+.xm .hero{position:relative}
+.xm .hero>.wrap{position:relative;z-index:1}
+.xm-layer,.xm-back{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.xm-layer{z-index:4}
+.xm-back{z-index:0}
+.xm-chip{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:7px 14px 7px 10px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:-.005em;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-2,rgba(27,34,54,.14)),0 8px 20px -12px rgba(27,34,54,.35)}
+.xm-chip svg{width:18px;height:18px;flex:0 0 auto}
+.xm-chip+*{}
+.hero .xm-chip{align-self:flex-start}
+
+/* ── snow (phương án 1, ít hạt ở phương án 2) ── */
+.xm-flake{position:absolute;top:-14px;border-radius:50%;background:var(--xm-snow);box-shadow:0 0 5px 1px rgba(255,255,255,.95),0 0 0 1.5px rgba(91,174,224,.5),0 2px 6px rgba(91,174,224,.25);opacity:.92;animation:xmFall var(--d,12s) linear var(--w,0s) infinite;will-change:transform}
+@keyframes xmFall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(calc(var(--dx,20px)*-.5),calc(var(--xmh,600px)*.5),0)}100%{transform:translate3d(var(--dx,20px),var(--xmh,600px),0)}}
+
+/* ── PHƯƠNG ÁN 1 · Quả cầu tuyết ─────────────────────────────── */
+.xm-1 .stage{border-radius:999px 999px 28px 28px}
+.xm-1 .stage::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.6) 0,rgba(255,255,255,.12) 16%,rgba(255,255,255,0) 30%),radial-gradient(120% 60% at 50% 0,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.xm-mound{position:absolute;left:-2%;right:-2%;bottom:-1px;height:15%;z-index:1;pointer-events:none}
+.xm-mound svg{display:block;width:100%;height:100%}
+.xm-base{position:absolute;left:7%;right:7%;bottom:-32px;height:32px;z-index:4;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--pink-deep,#D23369);color:#fff;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.01em;box-shadow:0 14px 24px -12px rgba(122,30,62,.55)}
+.xm-1 .stage-tag{background:#fff}
+.xm-1 .xm-chip svg{color:#5BAEE0}
+/* shop */
+.xm-1 .hero .xm-mound{left:0;right:0;height:46px;z-index:3}
+
+/* ── PHƯƠNG ÁN 2 · Quà Noel (đèn dây, nơ, viền kẹo) ────────── */
+.xm-2 .stage-wrap::before{content:'';position:absolute;inset:-9px;border-radius:37px;z-index:0;background:repeating-linear-gradient(135deg,var(--xm-red) 0 14px,#fff 14px 28px);box-shadow:0 18px 34px -18px rgba(216,51,79,.55)}
+.xm-2 .stage{z-index:1}
+.xm-2 .seal{background:var(--xm-red);box-shadow:0 12px 28px -12px rgba(216,51,79,.6)}
+.xm-2 .stage-tag{background:var(--xm-red);color:#fff}
+.xm-bow{position:absolute;z-index:5;left:50%;top:-52px;width:160px;margin-left:-80px;filter:drop-shadow(0 8px 10px rgba(122,30,62,.28));pointer-events:none}
+.xm-bow svg{display:block;width:100%;height:auto}
+.xm-wire{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible}
+.xm-wire path{fill:none;stroke:rgba(27,34,54,.45);stroke-width:1.6}
+.xm-bulb{position:absolute;width:11px;height:16px;margin:0 0 0 -5px;border-radius:50% 50% 46% 46%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:xmTw var(--t,2.6s) ease-in-out var(--w,0s) infinite;transform-origin:50% 0}
+.xm-bulb::before{content:'';position:absolute;left:2px;right:2px;top:-4px;height:5px;border-radius:2px 2px 0 0;background:#55607C}
+@keyframes xmTw{0%,100%{opacity:.55}50%{opacity:1}}
+.xm-2 section.hero:not(:has(.hl)){padding-top:34px}
+/* shop: thẻ hero có viền kẹo */
+.xm-2 .hero:has(.hl){border:7px solid transparent;background:linear-gradient(105deg,#C3DFDE 0%,#DDEDEC 32%,#FFEBF0 66%,#E9F1EF 86%,#CBE4E3 100%) padding-box,repeating-linear-gradient(135deg,var(--xm-red) 0 14px,#fff 14px 28px) border-box}
+.xm-2 .hero:has(.hl) .xm-wire{top:0}
+.xm-2 .hcta{background:var(--xm-red)}
+
+/* ── PHƯƠNG ÁN 3 · Chào 2027 ───────────────────────────────── */
+.xm-year{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-size:clamp(150px,27vw,400px);line-height:.78;letter-spacing:-.05em;white-space:nowrap;background:linear-gradient(180deg,rgba(233,169,58,.55),rgba(255,92,147,.14));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(233,150,40,.55);-webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.7) 35%,transparent 80%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.7) 35%,transparent 80%);user-select:none}
+.hero:has(.hl) .xm-year{font-size:clamp(110px,26vw,240px);bottom:-6%}
+.xm-year-in{left:0;right:0;top:19%;bottom:auto;transform:translateY(-50%);display:block;text-align:center;line-height:.9;-webkit-mask-image:none;mask-image:none;font-size:clamp(110px,13.4vw,230px);letter-spacing:-.04em;background:linear-gradient(180deg,rgba(233,169,58,.75),rgba(255,92,147,.25));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(233,150,40,.7);z-index:0}
+@media(max-width:767px){.xm-year-in{font-size:clamp(84px,26vw,170px)}}
+.xm-star{position:absolute;width:var(--s,16px);height:var(--s,16px);background:var(--c,#E9A93A);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:xmStar var(--t,3s) ease-in-out var(--w,0s) infinite}
+@keyframes xmStar{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
+.xm-3 .xm-chip{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#E9A93A,#FF5C93 55%,#5BAEE0) border-box;border:2px solid transparent;box-shadow:0 10px 24px -14px rgba(233,169,58,.8)}
+.xm-3 .xm-chip svg{color:var(--xm-gold)}
+.xm-3 .seal{background:linear-gradient(140deg,#E9A93A,#D23369)}
+.xm-3 .hero-badge b{background:#FFF2D6;color:#8A5A00}
+
+/* ── bộ chuyển phương án (chỉ có ở bản demo) ── */
+.xm-switch{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#1B2236;color:#fff;box-shadow:0 14px 30px -12px rgba(27,34,54,.7);font:600 12px/1 'Plus Jakarta Sans',system-ui,sans-serif}
+.xm-switch span{padding:0 8px 0 10px;color:#B9C0D3;font-weight:500}
+.xm-switch a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;text-decoration:none;white-space:nowrap}
+.xm-switch a:hover{background:rgba(255,255,255,.14)}
+.xm-switch a.on{background:#fff;color:#1B2236}
+.xm-switch a:focus-visible{outline:2px solid #FF5C93;outline-offset:2px}
+
+@media(max-width:767px){
+  .xm-mound{height:10%}
+  .xm-base{height:26px;font-size:12px;bottom:-26px}
+  .xm-bow{width:110px;margin-left:-55px;top:-34px}
+  .xm-switch span{display:none}
+  .xm-chip{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .xm-flake{display:none}
+  .xm-bulb,.xm-star{animation:none;opacity:.9}
+}
