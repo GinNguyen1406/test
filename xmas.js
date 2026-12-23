@@ -11,13 +11,12 @@
   layer.className = 'xm-snow';
   layer.setAttribute('aria-hidden','true');
 
-  var N = 54;
+  var N = 46;
   for(var i=0;i<N;i++){
     var depth = Math.random();                 /* 0 = xa, 1 = gần */
-    var flake = Math.random() < .28;           /* ~1/4 là bông tuyết 6 cánh */
-    var s = flake ? 10 + depth*9 : 4 + depth*8; /* bông 10–19px, hạt 4–12px */
+    var s = 9 + depth*12;                      /* 9–21px */
     var f = document.createElement('span');
-    f.className = 'xm-flake ' + (flake ? 'xm-star6' : 'xm-dot');
+    f.className = 'xm-flake ' + (Math.random() < .5 ? 'xm-blue' : 'xm-white');
     f.style.cssText =
       '--x:'+rnd(0,100).toFixed(1)+'%;--s:'+s.toFixed(1)+'px;'+
       '--d:'+(20 - depth*11 + rnd(-1.5,1.5)).toFixed(1)+'s;'+   /* hạt gần rơi nhanh hơn */
