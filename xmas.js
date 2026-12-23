@@ -11,7 +11,7 @@
   layer.className = 'xm-snow';
   layer.setAttribute('aria-hidden','true');
 
-  var N = 46;
+  var N = 23;
   for(var i=0;i<N;i++){
     var depth = Math.random();                 /* 0 = xa, 1 = gần */
     var s = 9 + depth*12;                      /* 9–21px */
